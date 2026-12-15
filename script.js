@@ -1,12 +1,9 @@
-// 1) COLE AQUI os dados do seu projeto (Supabase > Project Settings > API)
-const SUPABASE_URL = "COLE_AQUI_A_PROJECT_URL";
-const SUPABASE_ANON_KEY = "COLE_AQUI_A_CHAVE_PUBLISHABLE"; // chave PÚBLICA (publishable/anon). Nunca use a secret/service_role aqui.
+const SUPABASE_URL = "https://cjsfyxawmvqdfndtuhqj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_fYauHdvfD9tdR48rls_lag_5y-LnS_M";
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = (id) => document.getElementById(id);
 
-/* ---------- Cabeçalho ---------- */
-// Abas (o conteúdo ainda é "Em breve")
 document.querySelectorAll("nav button").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("nav button").forEach((b) => b.removeAttribute("aria-current"));
@@ -14,7 +11,6 @@ document.querySelectorAll("nav button").forEach((btn) => {
   });
 });
 
-// Pesquisa
 $("btn-search").addEventListener("click", () => {
   const box = $("search");
   const open = box.hidden;
@@ -27,13 +23,11 @@ $("search-form").addEventListener("submit", (e) => {
   $("search-note").hidden = false;
 });
 
-// Conta
 const dlg = $("account");
 $("btn-account").addEventListener("click", () => dlg.showModal());
 $("close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
-/* ---------- Login / cadastro ---------- */
 let mode = "login"; // "login" ou "signup"
 
 function setMode(next) {
@@ -119,6 +113,5 @@ $("logout").addEventListener("click", async () => {
   await db.auth.signOut();
 });
 
-// Atualiza a tela quando o usuário entra, sai ou volta com a sessão salva
 db.auth.onAuthStateChange((_event, session) => render(session));
 db.auth.getSession().then(({ data }) => render(data.session));
