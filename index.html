@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GREENGREEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="./" aria-label="GREENGREEN, página inicial">GREENGREEN</a>
+    <div class="icons">
+      <button class="icon-btn" id="btn-search" type="button" aria-label="Pesquisar produtos" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-account" type="button" aria-label="Minha conta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <span class="dot" id="dot" hidden></span>
+      </button>
+      <button class="icon-btn" id="btn-bag" type="button" aria-label="Sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search" id="search" hidden>
+    <form id="search-form" role="search">
+      <input id="search-input" type="search" placeholder="Pesquisar produtos" aria-label="Pesquisar produtos" autocomplete="off">
+    </form>
+    <p id="search-note" hidden>A pesquisa de produtos chega junto com a loja. Em breve!</p>
+  </div>
+
+  <nav aria-label="Categorias">
+    <ul>
+      <li><button type="button" data-tab="ofertas">Ofertas</button></li>
+      <li><button type="button" data-tab="lancamento">Lançamento</button></li>
+      <li><button type="button" data-tab="feminino">Feminino</button></li>
+      <li><button type="button" data-tab="masculino">Masculino</button></li>
+      <li><button type="button" data-tab="infantil">Infantil</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1 class="soon">Em breve</h1>
+</main>
+
+<!-- Conta: entrar / criar conta -->
+<dialog id="account" aria-labelledby="dlg-title">
+  <button class="icon-btn close" id="close" type="button" aria-label="Fechar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+
+  <section id="auth">
+    <h2 id="dlg-title">Minha conta</h2>
+    <p class="sub">Entre ou crie sua conta GREENGREEN.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-selected="true">Entrar</button>
+      <button type="button" role="tab" id="tab-signup" aria-selected="false">Criar conta</button>
+    </div>
+
+    <form id="form" novalidate>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+
+      <label for="password">Senha</label>
+      <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+
+      <div id="confirm-wrap" hidden>
+        <label for="confirm">Repetir senha</label>
+        <input id="confirm" type="password" autocomplete="new-password" minlength="8">
+      </div>
+
+      <button class="submit" id="submit" type="submit">Entrar</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="logged" hidden>
+    <h2>Você está logado</h2>
+    <p class="sub">Conectado como <span class="email" id="user-email"></span></p>
+    <button class="ghost" id="logout" type="button">Sair</button>
+  </section>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
