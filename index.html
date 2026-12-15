@@ -1,47 +1,201 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GREENGREEN</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: #ffffff;
-      color: #000000;
-      font-family: "Fredoka", sans-serif;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 11vw, 8rem);
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    p {
-      margin-top: 0.5rem;
-      font-weight: 400;
-      font-size: clamp(1.2rem, 4vw, 2.5rem);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar ou criar conta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --ink: #17202e;
+    --muted: #5d6878;
+    --line: #d5dbe3;
+    --accent: #000000;
+    --accent-ink: #ffffff;
+    --error: #b42318;
+    --ok: #000000;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+  }
+  main {
+    width: 100%;
+    max-width: 400px;
+    background: var(--panel);
+    border: 0;
+    border-radius: 14px;
+    padding: 28px 24px;
+  }
+  h1 { color: var(--accent); font-size: 1.6rem; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.02em; }
+  p.sub { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin-bottom: 20px; }
+  .tabs button {
+    border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-weight: 400; padding: 9px; border-radius: 8px; cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+  label { display: block; font-size: .85rem; font-weight: 400; margin: 14px 0 6px; }
+  input {
+    width: 100%; font: inherit; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px;
+  }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .submit {
+    width: 100%; margin-top: 20px; border: 0; border-radius: 8px; padding: 12px;
+    background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 400; cursor: pointer;
+  }
+  .submit:disabled { opacity: .6; cursor: wait; }
+  .msg { min-height: 1.3em; margin: 14px 0 0; font-size: .9rem; }
+  .msg.error { color: var(--error); }
+  .msg.ok { color: var(--ok); }
+  .ghost {
+    margin-top: 16px; width: 100%; border: 1px solid var(--line); background: transparent;
+    color: var(--ink); font: inherit; font-weight: 400; padding: 11px; border-radius: 8px; cursor: pointer;
+  }
+  [hidden] { display: none !important; }
+  .email { font-weight: 400; word-break: break-all; }
+</style>
 </head>
 <body>
-  <h1>GREENGREEN</h1>
-  <p>EM BREVE</p>
+<main>
+  <section id="auth">
+    <h1>Bem-vindo</h1>
+    <p class="sub">Entre na sua conta ou crie uma nova.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-selected="true">Entrar</button>
+      <button type="button" role="tab" id="tab-signup" aria-selected="false">Criar conta</button>
+    </div>
+
+    <form id="form" novalidate>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+
+      <label for="password">Senha</label>
+      <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+
+      <div id="confirm-wrap" hidden>
+        <label for="confirm">Repetir senha</label>
+        <input id="confirm" type="password" autocomplete="new-password" minlength="8">
+      </div>
+
+      <button class="submit" id="submit" type="submit">Entrar</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="logged" hidden>
+    <h1>Você está logado</h1>
+    <p class="sub">Conectado como <span class="email" id="user-email"></span></p>
+    <button class="ghost" id="logout" type="button">Sair</button>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+  const SUPABASE_URL = "https://cjsfyxawmvqdfndtuhqj.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_fYauHdvfD9tdR48rls_lag_5y-LnS_M";
+
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const $ = (id) => document.getElementById(id);
+  let mode = "login"; // "login" ou "signup"
+
+  function setMode(next) {
+    mode = next;
+    const signup = mode === "signup";
+    $("tab-login").setAttribute("aria-selected", String(!signup));
+    $("tab-signup").setAttribute("aria-selected", String(signup));
+    $("confirm-wrap").hidden = !signup;
+    $("submit").textContent = signup ? "Criar conta" : "Entrar";
+    $("password").autocomplete = signup ? "new-password" : "current-password";
+    showMsg("");
+  }
+
+  function showMsg(text, type) {
+    const el = $("msg");
+    el.textContent = text;
+    el.className = "msg" + (type ? " " + type : "");
+  }
+
+  function translateError(message) {
+    const m = (message || "").toLowerCase();
+    if (m.includes("invalid login credentials")) return "E-mail ou senha incorretos.";
+    if (m.includes("email not confirmed")) return "Confirme seu e-mail antes de entrar (veja sua caixa de entrada e o spam).";
+    if (m.includes("already registered") || m.includes("already been registered")) return "Esse e-mail já tem uma conta. Use a aba Entrar.";
+    if (m.includes("password should be at least")) return "A senha precisa ter pelo menos 8 caracteres.";
+    if (m.includes("rate limit")) return "Muitas tentativas. Espere alguns minutos e tente de novo.";
+    if (m.includes("invalid email") || m.includes("unable to validate email")) return "Digite um e-mail válido.";
+    return "Algo deu errado: " + message;
+  }
+
+  function render(session) {
+    const logged = !!session;
+    $("auth").hidden = logged;
+    $("logged").hidden = !logged;
+    if (logged) $("user-email").textContent = session.user.email;
+  }
+
+  $("tab-login").addEventListener("click", () => setMode("login"));
+  $("tab-signup").addEventListener("click", () => setMode("signup"));
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if (!email || !password) return showMsg("Preencha e-mail e senha.", "error");
+    if (mode === "signup") {
+      if (password.length < 8) return showMsg("A senha precisa ter pelo menos 8 caracteres.", "error");
+      if (password !== $("confirm").value) return showMsg("As senhas não são iguais.", "error");
+    }
+
+    $("submit").disabled = true;
+    showMsg("Aguarde...");
+
+    try {
+      if (mode === "signup") {
+        const { data, error } = await db.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) throw error;
+        if (data.session) {
+          showMsg("");
+        } else {
+          showMsg("Conta criada! Enviamos um link de confirmação para o seu e-mail.", "ok");
+        }
+      } else {
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        showMsg("");
+      }
+    } catch (err) {
+      showMsg(translateError(err.message), "error");
+    } finally {
+      $("submit").disabled = false;
+    }
+  });
+
+  $("logout").addEventListener("click", async () => {
+    await db.auth.signOut();
+  });
+  
+  db.auth.onAuthStateChange((_event, session) => render(session));
+  db.auth.getSession().then(({ data }) => render(data.session));
+</script>
 </body>
 </html>
