@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Informe os dados de entrega e prepare seu pedido GREENGREEN.">
+<title>Checkout | GREENGREEN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head><body data-page="checkout">
+<main id="conteudo"><section class="wrap checkout-page">
+  <p class="eyebrow">ÚLTIMA ETAPA</p><h1 class="sec page-heading">Finalizar pedido</h1>
+  <div class="checkout-layout">
+    <section class="checkout-form-wrap">
+      <div id="send-note" class="notice" hidden><h2>Seu pedido está pronto para envio</h2><p>Confira a mensagem e envie pelo canal comercial. A compra só será recebida após o envio e a confirmação da loja. Nenhum pagamento foi realizado nesta página.</p></div>
+      <form id="checkout-form" class="checkout-form">
+        <h2>Dados de contato</h2>
+        <label for="customer-name">Nome completo</label><input id="customer-name" name="customerName" autocomplete="name" required maxlength="120">
+        <div class="form-grid"><div><label for="customer-email">E-mail</label><input id="customer-email" name="customerEmail" type="email" autocomplete="email" required maxlength="160"></div><div><label for="customer-phone">Telefone / WhatsApp</label><input id="customer-phone" name="customerPhone" type="tel" autocomplete="tel" required maxlength="25" placeholder="(00) 00000-0000"></div></div>
+        <h2>Endereço de entrega</h2>
+        <div class="form-grid"><div><label for="checkout-cep">CEP</label><input id="checkout-cep" name="cep" inputmode="numeric" autocomplete="postal-code" required maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" title="Digite um CEP válido com 8 números." placeholder="00000-000"></div><p class="sub2" id="cep-status" role="status"></p></div>
+        <label for="checkout-address">Rua / Avenida</label><input id="checkout-address" name="address" autocomplete="address-line1" required maxlength="160">
+        <div class="form-grid"><div><label for="checkout-number">Número</label><input id="checkout-number" name="number" required maxlength="20"></div><div><label for="checkout-complement">Complemento</label><input id="checkout-complement" name="complement" autocomplete="address-line2" maxlength="80"></div></div>
+        <label for="checkout-neighborhood">Bairro</label><input id="checkout-neighborhood" name="neighborhood" required maxlength="100">
+        <div class="form-grid"><div><label for="checkout-city">Cidade</label><input id="checkout-city" name="city" autocomplete="address-level2" required maxlength="100"></div><div><label for="checkout-state">UF</label><input id="checkout-state" name="state" autocomplete="address-level1" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="SP"></div></div>
+        <label for="checkout-instructions">Referência ou observações (opcional)</label><textarea id="checkout-instructions" name="instructions" rows="3" maxlength="300" placeholder="Ex.: casa dos fundos, portaria..."></textarea>
+        <p class="checkout-disclaimer">O frete, o prazo, a disponibilidade e a forma de pagamento serão confirmados pela equipe antes da conclusão. Não informe dados de cartão ou senhas neste formulário.</p>
+        <label class="checkline"><input type="checkbox" name="acceptPolicies" required><span>Confirmo meus dados e li a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a> e os <a href="termos.html" target="_blank" rel="noopener">termos de uso</a>.</span></label>
+        <p class="msg error" id="checkout-error" role="alert" hidden></p>
+        <button class="submit" type="submit">Preparar envio do pedido</button>
+      </form>
+      <a class="submit inline-submit send-order" id="send-order" href="sacola.html" target="_blank" rel="noopener" hidden>Enviar pedido</a>
+      <p class="sub2"><a href="sacola.html">← Voltar à sacola</a></p>
+    </section>
+    <aside class="summary-card checkout-summary"><h2>Seu pedido</h2><ul id="checkout-items" class="checkout-items"></ul><div class="summary-line"><span>Subtotal</span><b id="checkout-subtotal">R$ 0,00</b></div><div class="summary-line"><span>Frete</span><b id="checkout-shipping">A confirmar</b></div><div class="summary-line summary-total"><span>Total dos produtos</span><b id="checkout-total">R$ 0,00</b></div><p id="shipping-note" class="notice-small" hidden>O frete ainda não está conectado a uma transportadora. A equipe confirmará o valor e o prazo antes de concluir a compra.</p><p id="payment-note" class="notice-small" hidden>O site ainda não possui gateway de pagamento. Não haverá cobrança automática; combine a forma de pagamento somente após a confirmação do pedido.</p></aside>
+  </div>
+</section></main>
+<script src="js/config.js"></script><script src="js/layout.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="js/script.js"></script><script src="js/checkout.js"></script>
+</body></html>

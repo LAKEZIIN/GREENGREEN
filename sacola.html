@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Revise os produtos escolhidos na sua sacola GREENGREEN.">
+<title>Sacola | GREENGREEN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head><body data-page="sacola">
+<main id="conteudo"><section class="wrap cart-page">
+  <p class="eyebrow">SUA COMPRA</p><h1 class="sec page-heading">Sua sacola</h1>
+  <div id="bag-empty" class="empty-state" hidden><h2>Sua sacola está vazia</h2><p>Explore o catálogo e adicione seus favoritos.</p><a class="submit inline-submit" href="index.html">Ver produtos</a></div>
+  <div id="bag-content" class="cart-layout" hidden>
+    <section><div id="bag-items" class="bag-items" aria-live="polite"></div><div class="cart-actions"><a class="text-button" href="index.html">← Continuar comprando</a><button class="text-button" id="clear-bag" type="button">Limpar sacola</button></div></section>
+    <aside class="summary-card"><h2>Resumo do pedido</h2><div class="summary-line"><span>Subtotal</span><b id="bag-subtotal">R$ 0,00</b></div><div class="summary-line"><span>Frete</span><b id="bag-shipping">A combinar</b></div><p class="sub2">O valor e o prazo da entrega serão confirmados pela loja, exceto quando a condição de frete grátis estiver indicada.</p><div class="summary-line summary-total"><span>Total dos produtos</span><b id="bag-total">R$ 0,00</b></div><a class="submit inline-submit" href="checkout.html">Continuar para o checkout</a><p class="sub2">Nenhuma cobrança é feita nesta etapa.</p></aside>
+  </div>
+</section></main>
+<script src="js/config.js"></script><script src="js/layout.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="js/script.js"></script><script src="js/sacola.js"></script>
+</body></html>

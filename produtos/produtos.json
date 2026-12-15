@@ -1,8 +1,100 @@
 {
   "produtos": [
-    { "id": "camiseta-basica", "nome": "Camiseta Básica (EXEMPLO)", "preco": 79.9, "precoPromo": 59.9, "freteGratis": false, "categoria": "camisetas", "tags": ["unisex"], "tamanhos": ["P", "M", "G", "GG"], "cores": ["Preto", "Branco"], "fotos": [], "descricao": "Troque pelos seus produtos." },
-    { "id": "vestido-midi", "nome": "Vestido Midi (EXEMPLO)", "preco": 189.9, "freteGratis": true, "categoria": "vestidos", "tags": ["feminino"], "tamanhos": ["P", "M", "G"], "cores": ["Preto"], "fotos": [], "descricao": "" },
-    { "id": "bermuda-sarja", "nome": "Bermuda Sarja (EXEMPLO)", "preco": 129.9, "categoria": "bermudas", "tags": ["masculino"], "tamanhos": ["38", "40", "42"], "cores": ["Bege"], "fotos": [], "descricao": "" },
-    { "id": "conjunto-kids", "nome": "Conjunto Kids (EXEMPLO)", "preco": 99.9, "precoPromo": 79.9, "categoria": "conjuntos", "tags": ["infantil", "unisex"], "tamanhos": ["2", "4", "6", "8"], "cores": ["Verde"], "fotos": [], "descricao": "" }
+    {
+      "id": "camiseta-basica",
+      "nome": "Camiseta Básica (EXEMPLO)",
+      "preco": 79.9,
+      "precoPromo": 59.9,
+      "freteGratis": false,
+      "categoria": "camisetas",
+      "tags": [
+        "unisex"
+      ],
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "cores": [
+        "Preto",
+        "Branco"
+      ],
+      "fotos": [],
+      "descricao": "Troque pelos seus produtos.",
+      "ativo": false,
+      "publicado": false,
+      "observacao": "Produto demonstrativo. Edite e ative antes de publicar."
+    },
+    {
+      "id": "vestido-midi",
+      "nome": "Vestido Midi (EXEMPLO)",
+      "preco": 189.9,
+      "freteGratis": true,
+      "categoria": "vestidos",
+      "tags": [
+        "feminino"
+      ],
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "cores": [
+        "Preto"
+      ],
+      "fotos": [],
+      "descricao": "",
+      "ativo": false,
+      "publicado": false,
+      "observacao": "Produto demonstrativo. Edite e ative antes de publicar."
+    },
+    {
+      "id": "bermuda-sarja",
+      "nome": "Bermuda Sarja (EXEMPLO)",
+      "preco": 129.9,
+      "categoria": "bermudas",
+      "tags": [
+        "masculino"
+      ],
+      "tamanhos": [
+        "38",
+        "40",
+        "42"
+      ],
+      "cores": [
+        "Bege"
+      ],
+      "fotos": [],
+      "descricao": "",
+      "ativo": false,
+      "publicado": false,
+      "observacao": "Produto demonstrativo. Edite e ative antes de publicar."
+    },
+    {
+      "id": "conjunto-kids",
+      "nome": "Conjunto Kids (EXEMPLO)",
+      "preco": 99.9,
+      "precoPromo": 79.9,
+      "categoria": "conjuntos",
+      "tags": [
+        "infantil",
+        "unisex"
+      ],
+      "tamanhos": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "cores": [
+        "Verde"
+      ],
+      "fotos": [],
+      "descricao": "",
+      "ativo": false,
+      "publicado": false,
+      "observacao": "Produto demonstrativo. Edite e ative antes de publicar."
+    }
   ]
 }

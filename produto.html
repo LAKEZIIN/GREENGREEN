@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Produto | GREENGREEN</title>
-<meta name="description" content="GREENGREEN: moda feminina, masculina e infantil. Em breve.">
+<meta name="description" content="Detalhes, opções e informações de entrega dos produtos GREENGREEN.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 </head>
 <body data-page="produto">
 
-<main>
+<main id="conteudo">
   <p class="empty wrap" id="pdp-missing" role="status" hidden>Produto não encontrado. <a href="index.html">Ver todos os produtos</a></p>
 
   <article class="wrap pdp" id="pdp" hidden>
@@ -34,7 +34,7 @@
         <div class="chips" id="p-cores"></div>
       </div>
       <div id="sec-tam">
-        <p class="lbl">Tamanho <a href="#">Guia de medidas</a></p>
+        <p class="lbl">Tamanho <a href="guia-medidas.html">Guia de medidas</a></p>
         <div class="chips" id="p-tams"></div>
       </div>
 
@@ -45,7 +45,7 @@
       </div>
       <p class="msg" id="p-msg" role="status" aria-live="polite"></p>
 
-      <p class="lbl">Calcular frete</p>
+      <p class="lbl">Consultar CEP</p>
       <form class="cep" id="cep-form" novalidate>
         <input id="cep" inputmode="numeric" maxlength="9" placeholder="CEP" aria-label="CEP" autocomplete="postal-code">
         <button class="ghost" type="submit">Buscar</button>
@@ -54,14 +54,17 @@
       <p class="sub2" id="cep-out" role="status"></p>
 
       <details open><summary>Detalhes do produto</summary><div id="p-det"></div></details>
-      <details><summary>Entrega e frete</summary><div><p>As informações de prazo e frete aparecem aqui quando a entrega estiver configurada. Veja também a <a href="#">política de entrega</a>.</p></div></details>
-      <details><summary>Avaliações</summary><div><p>Só quem comprou o produto poderá avaliar. Em breve.</p></div></details>
+      <details><summary>Entrega e frete</summary><div><p>A consulta de CEP localiza o endereço, mas não calcula automaticamente o preço ou o prazo nesta versão. A loja confirmará as condições de entrega. Veja também a <a href="entrega.html">política de entrega</a>.</p></div></details>
+      <details><summary>Avaliações</summary><div><p>As avaliações ainda não estão habilitadas nesta versão da loja.</p></div></details>
       <p class="sub2 rep" id="p-report"></p>
     </div>
   </article>
 </main>
 
+<script src="js/config.js"></script>
 <script src="js/layout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/script.js"></script>
 <script src="js/produto.js"></script>
 </body>
 </html>
