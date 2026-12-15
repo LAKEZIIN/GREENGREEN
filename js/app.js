@@ -12,14 +12,15 @@
   const bag = get("gg_bag", []);
   // Perfil de interesse guardado só neste aparelho (tags e produtos clicados)
   const prof = get("gg_prof", { tags: {}, seen: {} });
-  let query = "";
+  let query = new URLSearchParams(location.search).get("q") || "";
   const view = document.body.dataset.page || "home";
 
   const isOffer = (p) => Boolean((p.precoPromo && p.precoPromo < p.preco) || p.freteGratis);
   const has = (p, t) => (p.tags || []).includes(t);
   const score = (p) =>
     (p.tags || []).reduce((s, t) => s + (prof.tags[t] || 0), 0) +
-    (prof.tags[p.categoria] || 0) + (prof.seen[p.id] || 0) * 3;
+    (prof.tags[p.categoria] || 0) + (prof.seen[p.id] || 0) * 3 +
+    (prof.tamanho && (p.tamanhos || []).includes(prof.tamanho) ? 1 : 0);
   const byScore = (a, b) => score(b) - score(a);
   const adult = (g) => (a) => a.filter((p) => !has(p, "infantil") && (has(p, g) || has(p, "unisex"))).sort(byScore);
 
@@ -52,8 +53,9 @@
   function counts() {
     $("wish-count").textContent = wish.length;
     $("wish-count").hidden = !wish.length;
-    $("bag-count").textContent = bag.length;
-    $("bag-count").hidden = !bag.length;
+    const n = bag.reduce((s, i) => s + (i.qtd || 1), 0);
+    $("bag-count").textContent = n;
+    $("bag-count").hidden = !n;
   }
 
   function render() {
@@ -129,6 +131,7 @@
     }
   } catch {}
 
+  $("search-input").value = query;
   counts();
   render();
 })();

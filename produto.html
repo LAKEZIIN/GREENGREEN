@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produto | GREENGREEN</title>
+<meta name="description" content="GREENGREEN: moda feminina, masculina e infantil. Em breve.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="produto">
+
+<main>
+  <p class="empty wrap" id="pdp-missing" role="status" hidden>Produto não encontrado. <a href="index.html">Ver todos os produtos</a></p>
+
+  <article class="wrap pdp" id="pdp" hidden>
+    <div class="gal">
+      <div class="ph" id="gmain"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="info">
+      <p class="sub2" id="p-tags"></p>
+      <h1 id="p-nome"></h1>
+      <p class="price big" id="p-price"></p>
+      <p class="pix" id="p-pix"></p>
+      <p class="sub2" id="p-parc"></p>
+
+      <div id="sec-cor">
+        <p class="lbl">Cor</p>
+        <div class="chips" id="p-cores"></div>
+      </div>
+      <div id="sec-tam">
+        <p class="lbl">Tamanho <a href="#">Guia de medidas</a></p>
+        <div class="chips" id="p-tams"></div>
+      </div>
+
+      <div class="actions">
+        <button class="submit" id="add" type="button">Adicionar à sacola</button>
+        <button class="sq" id="p-wish" type="button" aria-pressed="false" aria-label="Salvar na lista de desejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+        <button class="sq" id="p-share" type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></button>
+      </div>
+      <p class="msg" id="p-msg" role="status" aria-live="polite"></p>
+
+      <p class="lbl">Calcular frete</p>
+      <form class="cep" id="cep-form" novalidate>
+        <input id="cep" inputmode="numeric" maxlength="9" placeholder="CEP" aria-label="CEP" autocomplete="postal-code">
+        <button class="ghost" type="submit">Buscar</button>
+      </form>
+      <p class="sub2"><a href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei meu CEP</a></p>
+      <p class="sub2" id="cep-out" role="status"></p>
+
+      <details open><summary>Detalhes do produto</summary><div id="p-det"></div></details>
+      <details><summary>Entrega e frete</summary><div><p>As informações de prazo e frete aparecem aqui quando a entrega estiver configurada. Veja também a <a href="#">política de entrega</a>.</p></div></details>
+      <details><summary>Avaliações</summary><div><p>Só quem comprou o produto poderá avaliar. Em breve.</p></div></details>
+      <p class="sub2 rep" id="p-report"></p>
+    </div>
+  </article>
+</main>
+
+<script src="js/layout.js"></script>
+<script src="js/produto.js"></script>
+</body>
+</html>
