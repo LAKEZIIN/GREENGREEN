@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GREENGREEN</title>
+<meta name="description" content="GREENGREEN: moda feminina, masculina e infantil. Em breve.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -32,7 +34,7 @@
     <form id="search-form" role="search">
       <input id="search-input" type="search" placeholder="Pesquisar produtos" aria-label="Pesquisar produtos" autocomplete="off">
     </form>
-    <p id="search-note" hidden>A pesquisa de produtos chega junto com a loja. Em breve!</p>
+    <p id="search-note" role="status" hidden>A pesquisa de produtos chega junto com a loja. Em breve!</p>
   </div>
 
   <nav aria-label="Categorias">
@@ -51,41 +53,60 @@
 </main>
 
 <!-- Conta: entrar / criar conta -->
-<dialog id="account" aria-labelledby="dlg-title">
+<dialog id="account" aria-label="Minha conta">
   <button class="icon-btn close" id="close" type="button" aria-label="Fechar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
 
   <section id="auth">
-    <h2 id="dlg-title">Minha conta</h2>
+    <h2>Minha conta</h2>
     <p class="sub">Entre ou crie sua conta GREENGREEN.</p>
 
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-login" aria-selected="true">Entrar</button>
-      <button type="button" role="tab" id="tab-signup" aria-selected="false">Criar conta</button>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Entrar ou criar conta">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="panel">Entrar</button>
+      <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="panel" tabindex="-1">Criar conta</button>
     </div>
 
-    <form id="form" novalidate>
-      <label for="email">E-mail</label>
-      <input id="email" type="email" autocomplete="email" required>
+    <div id="panel" role="tabpanel" aria-labelledby="tab-login">
+      <form id="form" novalidate>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="email" required>
 
-      <label for="password">Senha</label>
-      <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+        <label for="password">Senha</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required>
 
-      <div id="confirm-wrap" hidden>
-        <label for="confirm">Repetir senha</label>
-        <input id="confirm" type="password" autocomplete="new-password" minlength="8">
-      </div>
+        <div id="confirm-wrap" hidden>
+          <label for="confirm">Repetir senha</label>
+          <input id="confirm" type="password" autocomplete="new-password" minlength="8">
+        </div>
 
-      <button class="submit" id="submit" type="submit">Entrar</button>
-      <p class="msg" id="msg" role="status" aria-live="polite"></p>
-    </form>
+        <button class="submit" id="submit" type="submit">Entrar</button>
+        <button class="link" id="forgot" type="button">Esqueci minha senha</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 
   <section id="logged" hidden>
     <h2>Você está logado</h2>
     <p class="sub">Conectado como <span class="email" id="user-email"></span></p>
     <button class="ghost" id="logout" type="button">Sair</button>
+  </section>
+
+  <!-- Aparece ao abrir o link de "Esqueci minha senha" enviado por e-mail -->
+  <section id="reset" hidden>
+    <h2>Nova senha</h2>
+    <p class="sub">Escolha uma nova senha para a sua conta.</p>
+    <form id="reset-form" novalidate>
+      <label for="new-password">Nova senha</label>
+      <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+
+      <label for="new-confirm">Repetir nova senha</label>
+      <input id="new-confirm" type="password" autocomplete="new-password" minlength="8" required>
+
+      <button class="submit" id="reset-submit" type="submit">Salvar nova senha</button>
+      <p class="msg" id="reset-msg" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </dialog>
 
