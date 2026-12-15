@@ -69,19 +69,28 @@ header { border-bottom: 1px solid var(--line); background: var(--bg); position: 
 }
 .search p { max-width: 1100px; margin: 0 auto; padding: 0 20px 12px; color: var(--muted); font-size: .85rem; }
 
-/* Abas */
-nav { border-top: 1px solid var(--line); }
+/* Abas (na mesma linha do logo e dos ícones) */
+nav { flex: 1; min-width: 0; }
 nav ul {
-  max-width: 1100px; margin: 0 auto; padding: 0 12px; list-style: none;
-  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  margin: 0; padding: 4px 2px; list-style: none;
+  display: flex; justify-content: center; gap: 6px;
+  overflow-x: auto; scrollbar-width: none;
 }
 nav ul::-webkit-scrollbar { display: none; }
 nav button {
-  border: 0; background: transparent; cursor: pointer; white-space: nowrap;
-  padding: 13px 14px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent;
+  border: 2px solid transparent; border-radius: 999px; background: transparent;
+  cursor: pointer; white-space: nowrap;
+  padding: 7px 16px; font-weight: 600; color: var(--muted);
 }
 nav button:hover { color: var(--ink); }
-nav button[aria-current="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+nav button[aria-current="true"] { color: var(--ink); border-color: var(--accent); }
+
+/* Em telas estreitas não cabe tudo em uma linha: as abas descem e rolam para o lado */
+@media (max-width: 860px) {
+  .bar { flex-wrap: wrap; }
+  nav { order: 3; flex-basis: 100%; }
+  nav ul { justify-content: flex-start; }
+}
 
 /* Conteúdo */
 main { flex: 1; display: grid; place-items: center; padding: 40px 20px; }
